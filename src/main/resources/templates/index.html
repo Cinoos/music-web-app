@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SoundVault | Your Music Store</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <a th:href="@{/}" class="logo">SoundVault</a>
+
+            <ul class="nav-links">
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/shop}">Shop</a></li>
+                <li><a th:href="@{/about}">About</a></li>
+                <li><a th:href="@{/add-product}">Add Product</a></li>
+            </ul>
+
+            <a th:href="@{/cart}" class="cart-link">Cart</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- banner -->
+        <section class="hero">
+
+            <div class="hero-content">
+                <p class="hero-tagline">Your Online Music Shop</p>
+
+                <h1>Discover the Sound of Something Special.</h1>
+
+                <p class="hero-description">
+                    Find everything you need to create music.
+                </p>
+
+                <a th:href="@{/shop}" class="hero-button">
+                    Explore Collection
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <img th:src="@{/images/heroimg.jpg}"
+                     alt="Vinyl records and vintage music equipment">
+            </div>
+
+        </section>
+
+        <!-- faeatured-->
+        <section class="featured-products">
+
+    <h2>Featured Products</h2>
+
+    <div class="product-grid">
+
+        <th:block th:each="product : ${featuredProducts}">
+
+            <div th:replace="~{fragments/product-card :: productCard(
+                ${product.id},
+                ${product.name},
+                ${product.price},
+                ${product.image}
+            )}">
+            </div>
+
+        </th:block>
+
+    </div>
+
+</section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>SoundVault</h2>
+            <p>Your destination for instruments, records, and everything music.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/shop}">Shop</a>
+            <a th:href="@{/about}">About</a>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact</h3>
+            <p>Email: support@soundvault.com</p>
+            <p>Location: Canada</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 SoundVault. All rights reserved.</p>
+    </div>
+
+</footer>
+
+</body>
+</html>

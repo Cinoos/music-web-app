@@ -1,0 +1,39 @@
+
+<div th:fragment="cartItem(name, price, image)">
+
+    <div class="cart-item">
+
+        <!-- product img-->
+        <div class="cart-item-image">
+            <img th:src="${image}" th:alt="${name}">
+        </div>
+
+        <!-- product info -->
+        <div class="cart-item-info">
+
+            <h2 th:text="${name}">Product Name</h2>
+
+            <p class="cart-item-price">
+                $<span th:text="${price}">0.00</span>
+            </p>
+
+            <!-- amt -->
+            <div class="cart-item-actions">
+
+                <label>Quantity:</label>
+
+                <input type="number"
+                       value="1"
+                       min="1">
+
+                <button type="button" class="remove-cart-item">
+                    Remove
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

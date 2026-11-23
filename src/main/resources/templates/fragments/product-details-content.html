@@ -1,0 +1,82 @@
+
+<div th:fragment="productDetails(product)">
+
+    <section class="product-details">
+
+        <!-- product img -->
+        <div class="product-details-gallery">
+
+            <img th:src="${product.image}" th:alt="${product.name}">
+
+            <div class="product-thumbnail-gallery">
+                <img th:src="@{/images/gibson.jpg}"
+                     alt="Gibson Les Paul front view">
+
+                <img th:src="@{/images/gibson.jpg}"
+                     alt="Gibson Les Paul side view">
+
+                <img th:src="@{/images/gibson.jpg}"
+                     alt="Gibson Les Paul detail view">
+            </div>
+
+        </div>
+
+        <!-- product info -->
+        <div class="product-details-info">
+            <p class="product-category" th:text="${product.category}"></p>
+            <h1 th:text="${product.name}"></h1>
+            <p class="product-brand" th:text="'Brand: ' + ${product.brand}"></p>
+            <p class="product-rating">
+                <span th:text="${product.rating}"></span>
+                <span>Rating</span>
+            </p>
+
+            <hr>
+            <p class="product-details-price" th:text="'$' + ${product.price}"></p>
+
+            <p class="product-stock" th:if="${product.stock > 0}">
+                In Stock
+            </p>
+
+            <p class="product-stock" th:unless="${product.stock > 0}">
+                Out of Stock
+            </p>
+
+            <p class="product-description" th:text="${product.description}"></p>
+
+            <p class="product-created">
+                Created:
+                <span th:text="${#temporals.format(product.createdAt, 'MMMM dd, yyyy hh:mm a')}"></span>
+            </p>
+
+            <!-- amt -->
+            <div class="product-quantity">
+
+                <label for="quantity">Quantity:</label>
+
+                <input type="number"
+                       id="quantity"
+                       name="quantity"
+                       value="1"
+                       min="1">
+
+            </div>
+
+            <!-- buttins -->
+            <div class="product-purchase-actions">
+
+                <button type="button" class="add-cart-button">
+                    Add to Cart
+                </button>
+
+                <button type="button" class="buy-now-button">
+                    Buy Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
