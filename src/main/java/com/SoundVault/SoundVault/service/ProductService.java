@@ -36,10 +36,13 @@ public class ProductService {
     return repo.save(product);
 }
 
-public Page<product> searchProducts(String name, String category, Pageable pageable) {
-    return repo.findByNameContainingIgnoreCaseAndCategoryContainingIgnoreCase(
-            name, category, pageable
-    );
-}
-    
+    public Page<product> searchProducts(String name, String category, Pageable pageable) {
+        return repo.findByNameContainingIgnoreCaseAndCategoryContainingIgnoreCase(
+                name, category, pageable
+        );
+    }
+    public void deleteProduct(Long id) {
+    repo.deleteById(id);
+    }
+
 }

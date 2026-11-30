@@ -14,20 +14,7 @@
 <body>
 
     <!-- NAVBAR -->
-    <header>
-        <nav class="navbar">
-            <a th:href="@{/}" class="logo">SoundVault</a>
-
-            <ul class="nav-links">
-                <li><a th:href="@{/}">Home</a></li>
-                <li><a th:href="@{/shop}">Shop</a></li>
-                <li><a th:href="@{/about}">About</a></li>
-                <li><a th:href="@{/add-product}">Add Product</a></li>
-            </ul>
-
-            <a th:href="@{/cart}" class="cart-link">Cart</a>
-        </nav>
-    </header>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
 
     <main>
 

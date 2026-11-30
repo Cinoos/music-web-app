@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SoundVault | Login</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+    
+
+    <div class="login-container">
+
+        <div class="login-logo">SoundVault</div>
+
+        <p class="subtitle">Welcome back. Sign in to your account.</p>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="form-group">
+                <label for="username">Email Address</label>
+                <input type="email" id="username" name="username"
+                       placeholder="Enter your email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Enter your password" required>
+            </div>
+
+            <div class="login-error" th:if="${param.error}">
+                Invalid email or password. Please try again.
+            </div>
+
+            <button type="submit" class="login-btn">
+                Sign In
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a th:href="@{/register}">Create an account</a>
+        </div>
+
+        <a th:href="@{/}" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Back to Store
+        </a>
+
+    </div>
+
+
+        <!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>SoundVault</h2>
+            <p>Your destination for instruments, records, and everything music.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/shop}">Shop</a>
+            <a th:href="@{/about}">About</a>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact</h3>
+            <p>Email: support@soundvault.com</p>
+            <p>Location: Canada</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 SoundVault. All rights reserved.</p>
+    </div>
+
+</footer>
+
+</body>
+</html>

@@ -56,5 +56,8 @@ public class HomeController {
         return "redirect:/shop";
     }
 
-    
+    @GetMapping("/userlogin")
+    public String userlogin() {
+        return "userlogin";
+    }
 }

@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<body>
+
+<header th:fragment="navbar">
+    <nav class="navbar">
+
+        <!-- Logo -->
+        <a th:href="@{ / }" class="logo">SoundVault</a>
+
+        <!-- Main navigation -->
+        <ul class="nav-links">
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/shop}">Shop</a></li>
+            <li><a th:href="@{/about}">About</a></li>
+
+            <!-- STAFF and ADMIN only -->
+            <li sec:authorize="hasAnyRole('STAFF', 'ADMIN')">
+                <a th:href="@{/add-product}">Add Product</a>
+            </li>
+
+            <!-- ADMIN only -->
+            <li sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/admin}">Admin Dashboard</a>
+            </li>
+        </ul>
+
+        <!-- Cart -->
+        <a th:href="@{/cart}" class="cart-link">Cart</a>
+
+        <!-- Visitor links -->
+        <div sec:authorize="!isAuthenticated()" class="auth-links">
+            <a th:href="@{/userlogin}" class="login-link">Login</a>
+            <a th:href="@{/register}" class="register-link">Register</a>
+        </div>
+
+        <!-- Logged-in user information -->
+        <div sec:authorize="isAuthenticated()" class="user-links">
+
+            <span class="user-email"
+                  sec:authentication="name">
+            </span>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+
+        </div>
+
+    </nav>
+</header>
+
+</body>
+</html>
