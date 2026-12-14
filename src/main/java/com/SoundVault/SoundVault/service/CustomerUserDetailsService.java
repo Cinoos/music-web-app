@@ -15,19 +15,11 @@ public class CustomerUserDetailsService implements UserDetailsService{
     @Autowired 
     private UserRepository userRepository;
 
-    public CustomerUserDetailsService() {
-    System.out.println("CUSTOMER USER DETAILS SERVICE LOADED");
-}
-
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
 
-        System.out.println("LOGIN ATTEMPT: " + email);
-
         User user = userRepository.findByEmail(email)
             .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
-
-        System.out.println("USER FOUND: " + user.getEmail());
 
         return user;
     }

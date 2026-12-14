@@ -1,59 +1,50 @@
 
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-
-<body>
-
 <header th:fragment="navbar">
     <nav class="navbar">
 
         <!-- Logo -->
-        <a th:href="@{ / }" class="logo">SoundVault</a>
+        <a th:href="@{/}" class="logo">SoundVault</a>
 
-        <!-- Main navigation -->
-        <ul class="nav-links">
-            <li><a th:href="@{/}">Home</a></li>
-            <li><a th:href="@{/shop}">Shop</a></li>
-            <li><a th:href="@{/about}">About</a></li>
+        <!-- Center navigation -->
+        <div class="navbar-center">
 
-            <!-- STAFF and ADMIN only -->
-            <li sec:authorize="hasAnyRole('STAFF', 'ADMIN')">
-                <a th:href="@{/add-product}">Add Product</a>
-            </li>
+            <ul class="nav-links">
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/shop}">Shop</a></li>
+                <li><a th:href="@{/about}">About</a></li>
 
-            <!-- ADMIN only -->
-            <li sec:authorize="hasRole('ADMIN')">
-                <a th:href="@{/admin}">Admin Dashboard</a>
-            </li>
-        </ul>
+                <li sec:authorize="hasAnyRole('STAFF', 'ADMIN')">
+                    <a th:href="@{/add-product}">Add Product</a>
+                </li>
 
-        <!-- Cart -->
-        <a th:href="@{/cart}" class="cart-link">Cart</a>
+                <li sec:authorize="hasRole('ADMIN')">
+                    <a th:href="@{/admin}">Admin Dashboard</a>
+                </li>
+            </ul>
 
-        <!-- Visitor links -->
-        <div sec:authorize="!isAuthenticated()" class="auth-links">
-            <a th:href="@{/userlogin}" class="login-link">Login</a>
-            <a th:href="@{/register}" class="register-link">Register</a>
+            <a th:href="@{/cart}" class="cart-link">Cart</a>
+
         </div>
 
-        <!-- Logged-in user information -->
-        <div sec:authorize="isAuthenticated()" class="user-links">
+        <!-- Right side -->
+        <div class="navbar-right">
 
-            <span class="user-email"
-                  sec:authentication="name">
-            </span>
+            <div sec:authorize="!isAuthenticated()" class="auth-links">
+                <a th:href="@{/userlogin}" class="login-link">Login</a>
+                <a th:href="@{/register}" class="register-link">Register</a>
+            </div>
 
-            <form th:action="@{/logout}" method="post">
-                <button type="submit" class="logout-btn">
-                    Logout
-                </button>
-            </form>
+            <div sec:authorize="isAuthenticated()" class="user-links">
+
+                <span class="user-email" sec:authentication="name"></span>
+
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+
+            </div>
 
         </div>
 
     </nav>
 </header>
-
-</body>
-</html>

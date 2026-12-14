@@ -1,3 +1,4 @@
+
 .login-container {
     width: 100%;
     max-width: 460px;
@@ -79,20 +80,20 @@
     background-color: var(--charcoal);
 }
 
-.register-link {
+.login-container .register-link {
     text-align: center;
     margin-top: 25px;
     font-size: 14px;
     color: #777;
 }
 
-.register-link a {
+.login-container .register-link a {
     color: var(--forest-green);
     font-weight: bold;
     text-decoration: none;
 }
 
-.register-link a:hover {
+.login-container .register-link a:hover {
     color: var(--vintage-tan);
 }
 
@@ -107,10 +108,4 @@
 
 .login-container .back-link:hover {
     color: var(--forest-green);
-}
-
-@media (max-width: 480px) {
-    .login-container {
-        padding: 30px 22px;
-    }
 }

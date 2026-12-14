@@ -62,13 +62,14 @@
 
     <div class="product-grid">
 
-    <th:block th:each="product : ${products}">
+    <th:block th:each="product : ${productPage.content}">
 
         <div th:replace="~{fragments/product-card :: productCard(
             ${product.id},
             ${product.name},
             ${product.price},
-            ${product.image}
+            ${product.image},
+            ${product.rating}
         )}">
         </div>
 

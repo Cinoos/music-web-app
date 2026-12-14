@@ -1,33 +1,41 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+# Maven build files
+**/target/
 
-### IntelliJ IDEA ###
-.idea
-*.iws
+# Java compiled files
+*.class
+
+# IDE files
+.idea/
 *.iml
-*.ipr
+.classpath
+.project
+.settings/
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
+# VS Code
 .vscode/
+
+# Logs
+*.log
+
+# Local databases
+**/data/
+*.mv.db
+*.trace.db
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# All microservice build folders
+**/target/
+
+# Local H2 databases
+**/data/
+*.mv.db
+*.trace.db
+*.lock.db
+*.temp.db
+
+# Log files
+*.log

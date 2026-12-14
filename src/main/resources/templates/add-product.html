@@ -88,11 +88,10 @@
                     <input
                         type="number"
                         id="stock"
-                        th:field="*{stock}"
+                        name="quantity"
                         min="0"
                         placeholder="Enter stock quantity"
                         required>
-                        <p th:if="${#fields.hasErrors('stock')}"th:errors="*{stock}"class="error-message"></p>
                 </div>
 
                 <!-- product img -->

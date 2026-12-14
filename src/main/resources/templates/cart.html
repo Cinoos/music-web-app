@@ -25,21 +25,26 @@
             <div class="cart-container">
 
                 <!-- cart items -->
+                
                 <div class="cart-items">
 
-                    <div th:replace="~{fragments/cart-item :: cartItem(
-                        'Gibson Les Paul',
-                        1299,
-                        '/images/gibson.jpg'
-                    )}"></div>
+                    <th:block th:each="item, iter : ${cartItems}">
 
-                    <div th:replace="~{fragments/cart-item :: cartItem(
-                        'Fender Stratocaster',
-                        899,
-                        '/images/fender.jpg'
-                    )}"></div>
+                        <div th:if="${products.size() > iter.index}"
+                            th:replace="~{fragments/cart-item :: cartItem(
+                                ${item},
+                                ${products[iter.index]}
+                            )}">
+                        </div>
+
+                    </th:block>
+
+                    <p th:if="${cartItems.isEmpty()}">
+                        Your shopping cart is empty.
+                    </p>
 
                 </div>
+
 
                 <!-- order sum -->
                 <div class="cart-summary">
@@ -48,7 +53,7 @@
 
                     <div class="cart-summary-row">
                         <span>Subtotal</span>
-                        <span>$0.00</span>
+                        <span th:text="'$' + ${#numbers.formatDecimal(orderTotal, 1, 2)}">$0.00</span>
                     </div>
 
                     <div class="cart-summary-row">
@@ -60,7 +65,7 @@
 
                     <div class="cart-summary-row cart-total">
                         <span>Total</span>
-                        <span>$0.00</span>
+                        <span th:text="'$' + ${#numbers.formatDecimal(orderTotal, 1, 2)}">$0.00</span>
                     </div>
 
                     <button type="button" class="checkout-button">

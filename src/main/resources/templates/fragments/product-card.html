@@ -1,4 +1,4 @@
-<a th:fragment="productCard(id, name, price, image)"
+<a th:fragment="productCard(id, name, price, image,rating)"
    th:href="@{/product/{id}(id=${id})}"
    class="product-card">
 
@@ -8,6 +8,11 @@
 
     <div class="product-info">
         <h3 th:text="${name}"></h3>
+
+        <p class="product-rating">
+            <span>★</span>
+            <span th:text="${rating} + '/5'"></span>
+        </p>
 
         <p class="product-price" th:text="'$' + ${price}"></p>
     </div>

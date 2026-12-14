@@ -1,28 +1,3 @@
-:root {
-    --cream: #F4EBDD;
-    --forest-green: #244D38;
-    --charcoal: #29251F;
-    --vintage-tan: #C58A52;
-    --white: #FFFFFF;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    padding: 0;
-    background-color: var(--cream);
-    color: var(--charcoal);
-    font-family: Arial, sans-serif;
-}
 
 .register-container {
     width: 100%;
@@ -43,27 +18,26 @@ body {
     margin-bottom: 10px;
 }
 
-
-.subtitle {
+.register-container .subtitle {
     text-align: center;
     color: #777;
     font-size: 14px;
     margin-bottom: 30px;
 }
 
-.form-group {
+.register-container .form-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
     margin-bottom: 20px;
 }
 
-.form-group label {
+.register-container .form-group label {
     font-size: 14px;
     font-weight: bold;
 }
 
-.form-group input {
+.register-container .form-group input {
     width: 100%;
     padding: 12px;
     border: 1px solid #CFC4B4;
@@ -74,12 +48,12 @@ body {
     font-size: 15px;
 }
 
-.form-group input:focus {
+.register-container .form-group input:focus {
     outline: none;
     border-color: var(--forest-green);
 }
 
-.form-group input::placeholder {
+.register-container .form-group input::placeholder {
     color: #999;
 }
 
@@ -114,11 +88,11 @@ body {
     text-decoration: none;
 }
 
-.login-link a:hover {
+.register-container .login-link a:hover {
     color: var(--vintage-tan);
 }
 
-.back-link {
+.register-container .back-link {
     display: block;
     text-align: center;
     margin-top: 25px;
@@ -127,7 +101,7 @@ body {
     text-decoration: none;
 }
 
-.back-link:hover {
+.register-container .back-link:hover {
     color: var(--forest-green);
 }
 
@@ -135,21 +109,9 @@ body {
     margin-top: auto;
 }
 
-.error-message {
+.register-container .error-message {
     color: #c0392b;
     font-size: 14px;
     margin-bottom: 15px;
     text-align: center;
-}
-
-.register-container .logo {
-    display: block !important;
-    width: 100%;
-    text-align: center !important;
-    font-family: Arial, sans-serif;
-    font-size: 32px !important;
-    font-weight: bold !important;
-    color: #244D38 !important;
-    margin: 0 0 10px 0 !important;
-    text-decoration: none;
 }

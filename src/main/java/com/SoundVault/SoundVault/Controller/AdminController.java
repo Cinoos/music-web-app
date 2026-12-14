@@ -1,4 +1,6 @@
 package com.SoundVault.SoundVault.Controller;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -7,7 +9,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
+import com.SoundVault.SoundVault.model.Inventory;
 import com.SoundVault.SoundVault.model.product;
 import com.SoundVault.SoundVault.service.ProductService;
 
@@ -18,10 +22,25 @@ public class AdminController {
     private ProductService service;
 
     @GetMapping("/admin")
-    public String adminDashboard(Model model) {
-        model.addAttribute("products", service.getAllProducts());
-        return "admin";
-    }
+        public String adminDashboard(Model model) {
+
+            model.addAttribute("summary", service.getInventorySummary());
+
+            model.addAttribute("products", service.getAllProducts());
+
+            Map<Long, Inventory> inventories = new HashMap<>();
+
+            for (product p : service.getAllProducts()) {
+
+                Inventory inventory = service.getInventoryByProductId(p.getId());
+
+                inventories.put(p.getId(), inventory);
+            }
+
+            model.addAttribute("inventories", inventories);
+
+            return "admin";
+        }
 
     @PostMapping("/admin/products/delete/{id}")
     public String deleteProduct(@PathVariable Long id) {
@@ -38,19 +57,49 @@ public class AdminController {
 
         model.addAttribute("product", service.getProductById(id));
 
+        Inventory inventory = service.getInventoryByProductId(id);
+        model.addAttribute("inventory", inventory);
+
         return "edit-product";
     }
 
     @PostMapping("/admin/products/edit/{id}")
-    public String updateProduct(@PathVariable Long id, @ModelAttribute product updatedProduct) {
+        public String updateProduct( @PathVariable Long id, @ModelAttribute product updatedProduct, @RequestParam int quantity) {
 
-        product existingProduct = service.getProductById(id);
+            updatedProduct.setId(id);
+            service.updateProduct(id, updatedProduct);
 
-        existingProduct.setPrice(updatedProduct.getPrice());
-        existingProduct.setStock(updatedProduct.getStock());
+            Inventory inventory = service.getInventoryByProductId(id);
 
-        service.saveProduct(existingProduct);
+            inventory.setQuantity(quantity);
 
-        return "redirect:/admin";
+            service.updateInventory(inventory.getId(), inventory);
+
+            return "redirect:/admin";
+        }
+
+    @GetMapping("/add-product")
+    public String addProduct(Model model) {
+        model.addAttribute("product", new product());
+        return "add-product";
     }
+
+    @PostMapping("/add-product")
+    public String processAddProduct(@ModelAttribute("product") product newProduct,@RequestParam int quantity) {
+
+        product savedProduct = service.saveProduct(newProduct);
+
+        Inventory inventory = new Inventory();
+        inventory.setProductId(savedProduct.getId());
+        inventory.setProductName(savedProduct.getName());
+        inventory.setQuantity(quantity);
+
+
+        service.saveInventory(inventory);
+
+        return "redirect:/shop";
+    }
+
+    
+
 }

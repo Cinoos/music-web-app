@@ -16,9 +16,28 @@
     <div th:replace="~{fragments/navbar :: navbar}"></div>
 
     <main class="admin-dashboard">
+        <!-- Inventory Summary -->
+        <section class="inventory-summary">
 
-    <h1>Admin Dashboard</h1>
-    <p>Welcome to the SoundVault administration panel.</p>
+            <h1>Admin Dashboard</h1>
+            <p>Inventory Overview</p>
+
+            <div class="summary-cards">
+
+                <div class="summary-card">
+                    <h3>Total Products</h3>
+                    <p th:text="${summary.totalProducts}">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Total Units in Stock</h3>
+                    <p th:text="${summary.totalUnits}">0</p>
+                </div>
+
+            </div>
+
+        </section>
+
 
     <h2>Product Management</h2>
 
@@ -40,7 +59,15 @@
                 <td th:text="${product.name}"></td>
                 <td th:text="${product.brand}"></td>
                 <td th:text="${product.price}"></td>
-                <td th:text="${product.stock}"></td>
+                <td>
+                    <span th:if="${inventories[product.id] != null}"
+                        th:text="${inventories[product.id].quantity}">
+                    </span>
+
+                    <span th:unless="${inventories[product.id] != null}">
+                        Unavailable
+                    </span>
+                </td>
 
                 <td>
                     <a th:href="@{/admin/products/edit/{id}(id=${product.id})}">Edit</a>

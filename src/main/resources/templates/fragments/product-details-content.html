@@ -1,5 +1,5 @@
 
-<div th:fragment="productDetails(product)">
+<div th:fragment="productDetails(product, inventory)">
 
     <section class="product-details">
 
@@ -34,11 +34,15 @@
             <hr>
             <p class="product-details-price" th:text="'$' + ${product.price}"></p>
 
-            <p class="product-stock" th:if="${product.stock > 0}">
-                In Stock
+            <p class="product-stock"
+            th:if="${inventory != null and inventory.quantity > 0}">
+                In Stock -
+                <span th:text="${inventory.quantity}"></span>
+                available
             </p>
 
-            <p class="product-stock" th:unless="${product.stock > 0}">
+            <p class="product-stock"
+            th:if="${inventory == null or inventory.quantity <= 0}">
                 Out of Stock
             </p>
 
@@ -49,33 +53,35 @@
                 <span th:text="${#temporals.format(product.createdAt, 'MMMM dd, yyyy hh:mm a')}"></span>
             </p>
 
-            <!-- amt -->
-            <div class="product-quantity">
+            <form th:action="@{/cart/add}" method="post">
 
-                <label for="quantity">Quantity:</label>
+                    <input type="hidden" name="productId" th:value="${product.id}">
 
-                <input type="number"
-                       id="quantity"
-                       name="quantity"
-                       value="1"
-                       min="1">
+                    <div class="product-quantity">
+                        <label for="quantity">Quantity:</label>
 
-            </div>
+                        <input type="number"
+                            id="quantity"
+                            name="quantity"
+                            value="1"
+                            min="1"
+                            th:max="${inventory != null ? inventory.quantity : 0}"
+                            required>
+                    </div>
 
-            <!-- buttins -->
-            <div class="product-purchase-actions">
+                    <div class="product-purchase-actions">
+                        <button type="submit"
+                                class="add-cart-button"
+                                th:disabled="${inventory == null or inventory.quantity <= 0}">
+                            Add to Cart
+                        </button>
 
-                <button type="button" class="add-cart-button">
-                    Add to Cart
-                </button>
+                        <button type="button" class="buy-now-button">
+                            Buy Now
+                        </button>
+                    </div>
 
-                <button type="button" class="buy-now-button">
-                    Buy Now
-                </button>
-
-            </div>
-
-        </div>
+                </form>
 
     </section>
 

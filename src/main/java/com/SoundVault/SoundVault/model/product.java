@@ -2,39 +2,13 @@ package com.SoundVault.SoundVault.model;
 
 import java.time.LocalDateTime;
 
-import org.springframework.stereotype.Component;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Positive;
-
-@Entity
-@Component 
 public class product {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-
-    @NotBlank(message = "Product name is required.")
     private String name;
-
-    @NotBlank(message = "Brand is required.")
     private String brand;
-
-    @Positive(message = "Price must be greater than zero.")
     private double price;
-
-    @NotBlank(message = "Category is required.")
     private String category;
-
-    @Min(value = 0, message = "Stock cannot be negative.")
-    private int stock;
     private String image;
     private String description;
     private Double rating;
@@ -43,6 +17,10 @@ public class product {
     public Long getId() {
     return id;
     }
+
+    public void setId(Long id) {
+    this.id = id;
+}
 
     public String getName() {
         return name;
@@ -74,14 +52,6 @@ public class product {
 
     public void setCategory(String category) {
         this.category = category;
-    }
-
-    public int getStock() {
-        return stock;
-    }
-
-    public void setStock(int stock) {
-        this.stock = stock;
     }
 
     public String getImage() {

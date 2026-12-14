@@ -97,3 +97,9 @@ alter table if exists user drop constraint if exists UKob8kqyqqgmefl0aco34akdtpe
 2026-11-29 16:40:03.387984-05:00 jdbc[3]: exception
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "alter table if exists [*]user add constraint UKob8kqyqqgmefl0aco34akdtpe unique (email)"; expected "identifier"; SQL statement:
 alter table if exists user add constraint UKob8kqyqqgmefl0aco34akdtpe unique (email) [42001-252]
+2026-12-13 20:33:35.058579-05:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "DELETE [*]* FROM PRODUCT"; expected "identifier"; SQL statement:
+DELETE * FROM PRODUCT [42001-252]
+2026-12-13 20:33:39.147525-05:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "DELETE [*]*FROM PRODUCT"; expected "identifier"; SQL statement:
+DELETE *FROM PRODUCT [42001-252]

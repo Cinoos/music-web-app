@@ -33,52 +33,64 @@ public DaoAuthenticationProvider authenticationProvider() {
     return authProvider;
 }
 
-    @Bean
+    
+@Bean
 public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
     http
         .authenticationProvider(authenticationProvider())
+
         .authorizeHttpRequests(auth -> auth
 
-        // staff and admin only
-        .requestMatchers("/add-product").hasAnyRole("STAFF", "ADMIN")
+            // Public pages - no login required
+            .requestMatchers(
+                "/",
+                "/about",
+                "/shop",
+                "/product",
+                "/product/**",
+                "/register",
+                "/userlogin",
+                "/css/**",
+                "/js/**",
+                "/images/**",
+                "/h2-console/**"
+            ).permitAll()
 
-        // public
-        .requestMatchers(
-            "/", 
-            "/about",
-            "/shop",
-            "/product",
-            "/product/**",
-            "/register", 
-            "/userlogin",
-            "/css/**",
-            "/images/**",
-            "/h2-console/**"
-        ).permitAll()
+            // Admin only
+            .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
 
-        // Everything else requires authentication
-        .anyRequest().authenticated()
-    )
+            // Staff and admin
+            .requestMatchers("/add-product").hasAnyRole("STAFF", "ADMIN")
 
-        // Custom login page
+            // Everything else requires login
+            .anyRequest().authenticated()
+        )
+
         .formLogin(form -> form
-        .loginPage("/userlogin")
-        .loginProcessingUrl("/login")
-        .usernameParameter("username")
-        .passwordParameter("password")
-        .defaultSuccessUrl("/", true)
-        .failureUrl("/userlogin?error")
-        .permitAll()
-    )
+            .loginPage("/userlogin")
+            .loginProcessingUrl("/login")
+            .usernameParameter("username")
+            .passwordParameter("password")
+            .defaultSuccessUrl("/", true)
+            .failureUrl("/userlogin?error")
+            .permitAll()
+        )
+
+        .logout(logout -> logout
+            .logoutSuccessUrl("/")
+            .permitAll()
+        )
 
         .headers(headers -> headers
-    .frameOptions(frame -> frame.sameOrigin())
-)
-.csrf(csrf -> csrf
-    .ignoringRequestMatchers("/h2-console/**")
-);
+            .frameOptions(frame -> frame.sameOrigin())
+        )
+
+        .csrf(csrf -> csrf
+            .ignoringRequestMatchers("/h2-console/**")
+        );
 
     return http.build();
 }
+
 }
